@@ -1,5 +1,6 @@
 import { useState } from "react"
 import { Button, Form } from "react-bootstrap"
+import { esCorreo } from "../../utils/validaciones"
 
 const inicial = { nombre: "", especie: "", nombreDueno: "", correoDueno: "" }
 
@@ -18,13 +19,17 @@ function FormularioPaciente({ onGuardar }) {
       setAviso("Completa todos los campos.")
       return
     }
+    if (!esCorreo(datos.correoDueno)) {
+      setAviso("El correo del dueño no tiene un formato válido.")
+      return
+    }
     setAviso("")
     if (await onGuardar(datos)) setDatos(inicial)
   }
 
   return (
-    <Form onSubmit={enviar} noValidate>
-      {aviso && <p className="text-danger small">{aviso}</p>}
+    <Form onSubmit={enviar} noValidate autoComplete="off">
+      {aviso && <p className="text-danger small" role="alert">{aviso}</p>}
       <Form.Group className="mb-3" controlId="paciente-nombre">
         <Form.Label>Nombre de la mascota</Form.Label>
         <Form.Control name="nombre" value={datos.nombre} onChange={cambiar} />
