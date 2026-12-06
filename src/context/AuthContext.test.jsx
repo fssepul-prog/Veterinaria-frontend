@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react'
+import { act, render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { vi } from 'vitest'
 import { login } from '../services/authService'
@@ -36,5 +36,18 @@ describe('AuthContext', () => {
     unmount()
     mostrar()
     expect(screen.getByText('Ana · CLIENTE')).toBeInTheDocument()
+  })
+
+  it('cierra la sesión y borra el token cuando el backend la da por expirada', async () => {
+    login.mockResolvedValue({ token, correo: 'ana@correo.cl', nombre: 'Ana', rol: 'CLIENTE' })
+    mostrar()
+    await userEvent.click(screen.getByRole('button', { name: 'Entrar' }))
+    await screen.findByText('Ana · CLIENTE')
+
+    // api.js emite este evento cuando recibe un 401
+    act(() => window.dispatchEvent(new Event('sesion-expirada')))
+
+    expect(screen.getByRole('button', { name: 'Entrar' })).toBeInTheDocument()
+    expect(sessionStorage.getItem('token')).toBeNull()
   })
 })
