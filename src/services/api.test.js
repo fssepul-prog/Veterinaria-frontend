@@ -44,4 +44,28 @@ describe('api', () => {
     expect(opciones.method).toBe('DELETE')
     expect(resultado).toBeNull()
   })
+
+  it('avisa cuando el backend no está disponible', async () => {
+    espiaFetch.mockRejectedValue(new TypeError('Failed to fetch'))
+
+    await expect(listarServicios()).rejects.toThrow('No fue posible conectar con el servidor')
+  })
+
+  it('con un 401 y token emite "sesion-expirada" para cerrar la sesión', async () => {
+    sessionStorage.setItem('token', 'token-vencido')
+    espiaFetch.mockResolvedValue(respuesta(401))
+    const alExpirar = vi.fn()
+    window.addEventListener('sesion-expirada', alExpirar)
+
+    await expect(listarServicios()).rejects.toThrow('Tu sesión expiró')
+    expect(alExpirar).toHaveBeenCalledTimes(1)
+
+    window.removeEventListener('sesion-expirada', alExpirar)
+  })
+
+  it('con un 403 informa que el rol no tiene permiso', async () => {
+    espiaFetch.mockResolvedValue(respuesta(403))
+
+    await expect(eliminarServicio(7)).rejects.toThrow('No tienes permisos para realizar esta acción.')
+  })
 })
