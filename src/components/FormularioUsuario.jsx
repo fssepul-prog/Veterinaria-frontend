@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Button, Form } from "react-bootstrap";
 import { ROLES } from "../utils/roles";
+import { esCorreo } from "../utils/validaciones";
 
 const inicial = { nombre: "", correo: "", telefono: "", rol: "", password: "" };
 
@@ -24,6 +25,10 @@ function FormularioUsuario({ usuarioEditando, onGuardar, onCancelar }) {
       setAviso("Nombre, correo y rol son obligatorios.");
       return;
     }
+    if (!usuarioEditando && !esCorreo(datos.correo)) {
+      setAviso("El correo no tiene un formato válido.");
+      return;
+    }
     if (!usuarioEditando && datos.password.length < 8) {
       setAviso("La contraseña inicial debe tener al menos 8 caracteres.");
       return;
@@ -36,8 +41,8 @@ function FormularioUsuario({ usuarioEditando, onGuardar, onCancelar }) {
   }
 
   return (
-    <Form onSubmit={enviar} noValidate>
-      {aviso && <p className="text-danger small">{aviso}</p>}
+    <Form onSubmit={enviar} noValidate autoComplete="off">
+      {aviso && <p className="text-danger small" role="alert">{aviso}</p>}
 
       <Form.Group className="mb-3" controlId="usuario-nombre">
         <Form.Label>Nombre</Form.Label>
@@ -51,7 +56,7 @@ function FormularioUsuario({ usuarioEditando, onGuardar, onCancelar }) {
 
       <Form.Group className="mb-3" controlId="usuario-telefono">
         <Form.Label>Teléfono</Form.Label>
-        <Form.Control name="telefono" value={datos.telefono ?? ""} onChange={cambiar} />
+        <Form.Control type="tel" name="telefono"value={datos.telefono ?? ""} onChange={cambiar} />
       </Form.Group>
 
       <Form.Group className="mb-3" controlId="usuario-rol">

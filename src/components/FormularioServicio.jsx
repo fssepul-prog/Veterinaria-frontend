@@ -33,7 +33,7 @@ function FormularioServicio({ servicioEditando, onGuardar, onCancelar }) {
 
   return (
     <Form onSubmit={enviar} noValidate>
-      {aviso && <p className="text-danger small">{aviso}</p>}
+      {aviso && <p className="text-danger small" role="alert">{aviso}</p>}
 
       <Form.Group className="mb-3" controlId="codigo">
         <Form.Label>Código</Form.Label>

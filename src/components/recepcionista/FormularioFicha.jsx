@@ -50,7 +50,7 @@ function FormularioFicha({ ficha, pacientes, onGuardar, onCancelar }) {
 
   return (
     <Form onSubmit={enviar} noValidate>
-      {aviso && <p className="text-danger small">{aviso}</p>}
+      {aviso && <p className="text-danger small" role="alert">{aviso}</p>}
 
       <Form.Group className="mb-3" controlId={`ficha-paciente-${ficha?.id ?? "nueva"}`}>
         <Form.Label>Paciente</Form.Label>

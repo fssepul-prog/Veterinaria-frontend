@@ -3,6 +3,7 @@ import { Container, Row, Col } from 'react-bootstrap'
 import { Link, Navigate, useNavigate } from 'react-router-dom'
 import { useAuth } from '../../context/AuthContext'
 import { RUTA_INICIO } from '../../utils/roles'
+import { esCorreo } from '../../utils/validaciones'
 
 const ESTADO_INICIAL = { nombre: '', email: '', telefono: '', contrasena: '' }
 
@@ -23,6 +24,10 @@ function Registro() {
     e.preventDefault()
     if (!form.nombre.trim() || !form.email.trim()) {
       setError('Completa tu nombre y tu correo.')
+      return
+    }
+    if (!esCorreo(form.email)) {
+      setError('Ingresa un correo válido, por ejemplo nombre@correo.cl.')
       return
     }
     if (form.contrasena.length < 8) {

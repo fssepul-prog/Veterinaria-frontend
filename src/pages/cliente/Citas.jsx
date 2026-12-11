@@ -125,6 +125,7 @@ function Citas() {
                     value={form.telefono}
                     onChange={manejarCambio}
                     placeholder="+56 9 1234 5678"
+                    autoComplete="tel"
                   />
                 </div>
               </fieldset>
